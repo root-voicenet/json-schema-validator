@@ -59,7 +59,7 @@ public final class MacAddressFormatAttribute
         final MessageBundle bundle, final FullData data)
         throws ProcessingException
     {
-        final String input = data.getInstance().getNode().textValue();
+        final String input = data.getInstance().getNode().stringValue();
 
         if (!MACADDR.matcher(input).matches())
             report.error(newMsg(data, bundle, "err.format.macAddr.invalid")

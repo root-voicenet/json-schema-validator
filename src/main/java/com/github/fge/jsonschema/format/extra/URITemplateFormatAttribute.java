@@ -50,7 +50,7 @@ public final class URITemplateFormatAttribute
         final MessageBundle bundle, final FullData data)
         throws ProcessingException
     {
-        final String value = data.getInstance().getNode().textValue();
+        final String value = data.getInstance().getNode().stringValue();
         try {
             new URITemplate(value);
         } catch (URITemplateParseException ignored) {

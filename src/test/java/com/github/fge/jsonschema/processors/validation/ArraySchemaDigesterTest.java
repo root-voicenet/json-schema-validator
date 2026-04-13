@@ -19,7 +19,7 @@
 
 package com.github.fge.jsonschema.processors.validation;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.github.fge.jackson.JsonLoader;
 import com.github.fge.jackson.JsonNumEquivalence;
 import com.github.fge.jsonschema.keyword.digest.Digester;

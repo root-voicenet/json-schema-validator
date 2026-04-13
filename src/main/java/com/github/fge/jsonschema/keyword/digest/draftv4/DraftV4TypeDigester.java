@@ -19,9 +19,9 @@
 
 package com.github.fge.jsonschema.keyword.digest.draftv4;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 import com.github.fge.jackson.NodeType;
 import com.github.fge.jsonschema.keyword.digest.AbstractDigester;
 import com.github.fge.jsonschema.keyword.digest.Digester;
@@ -65,11 +65,11 @@ public final class DraftV4TypeDigester
 
         final EnumSet<NodeType> typeSet = EnumSet.noneOf(NodeType.class);
 
-        if (node.isTextual()) // Single type
-            typeSet.add(NodeType.fromName(node.textValue()));
+        if (node.isString()) // Single type
+            typeSet.add(NodeType.fromName(node.stringValue()));
         else // More than one type
             for (final JsonNode element: node)
-                typeSet.add(NodeType.fromName(element.textValue()));
+                typeSet.add(NodeType.fromName(element.stringValue()));
 
         if (typeSet.contains(NodeType.NUMBER))
             typeSet.add(NodeType.INTEGER);

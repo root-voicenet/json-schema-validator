@@ -58,7 +58,7 @@ public abstract class AbstractDateFormatAttribute
         throws ProcessingException
     {
         final DateTimeFormatter formatter = getFormatter();
-        final String value = data.getInstance().getNode().textValue();
+        final String value = data.getInstance().getNode().stringValue();
 
         try {
             formatter.parseLocalDate(value);

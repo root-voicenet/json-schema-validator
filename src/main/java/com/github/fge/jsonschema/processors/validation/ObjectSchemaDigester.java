@@ -19,9 +19,9 @@
 
 package com.github.fge.jsonschema.processors.validation;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 import com.github.fge.jackson.NodeType;
 import com.github.fge.jsonschema.keyword.digest.AbstractDigester;
 import com.github.fge.jsonschema.keyword.digest.Digester;
@@ -61,14 +61,14 @@ public final class ObjectSchemaDigester
         node = FACTORY.arrayNode();
         ret.set("properties", node);
 
-        set = Sets.newHashSet(schema.path("properties").fieldNames());
+        set = Sets.newHashSet(schema.path("properties").propertyNames());
         for (final String field: Ordering.natural().sortedCopy(set))
             node.add(field);
 
         node = FACTORY.arrayNode();
         ret.set("patternProperties", node);
 
-        set = Sets.newHashSet(schema.path("patternProperties").fieldNames());
+        set = Sets.newHashSet(schema.path("patternProperties").propertyNames());
         for (final String field: Ordering.natural().sortedCopy(set))
             node.add(field);
 

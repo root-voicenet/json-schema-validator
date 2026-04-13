@@ -85,7 +85,7 @@ public final class DateTimeAttribute
         final MessageBundle bundle, final FullData data)
         throws ProcessingException
     {
-        final String value = data.getInstance().getNode().textValue();
+        final String value = data.getInstance().getNode().stringValue();
 
         try {
             FORMATTER.parseDateTime(value);

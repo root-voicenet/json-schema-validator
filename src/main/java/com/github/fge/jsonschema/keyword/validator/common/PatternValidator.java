@@ -19,7 +19,7 @@
 
 package com.github.fge.jsonschema.keyword.validator.common;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.github.fge.jsonschema.core.exceptions.ProcessingException;
 import com.github.fge.jsonschema.core.processing.Processor;
 import com.github.fge.jsonschema.core.report.ProcessingReport;
@@ -48,8 +48,8 @@ public final class PatternValidator
         throws ProcessingException
     {
         final String regex = data.getSchema().getNode().get(keyword)
-            .textValue();
-        final String value = data.getInstance().getNode().textValue();
+            .stringValue();
+        final String value = data.getInstance().getNode().stringValue();
         if (!RegexECMA262Helper.regMatch(regex, value))
             report.error(newMsg(data, bundle, "err.common.pattern.noMatch")
                 .putArgument("regex", regex).putArgument("string", value));

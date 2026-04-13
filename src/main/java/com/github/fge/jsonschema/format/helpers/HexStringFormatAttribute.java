@@ -59,7 +59,7 @@ public abstract class HexStringFormatAttribute
         final MessageBundle bundle, final FullData data)
         throws ProcessingException
     {
-        final String input = data.getInstance().getNode().textValue();
+        final String input = data.getInstance().getNode().stringValue();
 
         if (length != input.length()) {
             report.error(newMsg(data, bundle, "err.format.hexString.badLength")

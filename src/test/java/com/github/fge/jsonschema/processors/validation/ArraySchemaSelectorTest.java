@@ -19,7 +19,7 @@
 
 package com.github.fge.jsonschema.processors.validation;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.github.fge.jackson.JsonLoader;
 import com.github.fge.jackson.jsonpointer.JsonPointer;
 import com.github.fge.jackson.jsonpointer.JsonPointerException;
@@ -58,7 +58,7 @@ public final class ArraySchemaSelectorTest
             elementIndex = node.get("elementIndex").intValue();
             ret = Lists.newArrayList();
             for (final JsonNode element: node.get("ret"))
-                ret.add(new JsonPointer(element.textValue()));
+                ret.add(new JsonPointer(element.stringValue()));
             list.add(new Object[]{ digest, elementIndex, ret });
         }
 

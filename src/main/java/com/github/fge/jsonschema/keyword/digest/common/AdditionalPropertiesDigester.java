@@ -19,9 +19,9 @@
 
 package com.github.fge.jsonschema.keyword.digest.common;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 import com.github.fge.jackson.NodeType;
 import com.github.fge.jsonschema.keyword.digest.AbstractDigester;
 import com.github.fge.jsonschema.keyword.digest.Digester;
@@ -79,13 +79,13 @@ public final class AdditionalPropertiesDigester
 
         List<String> list;
 
-        list = Lists.newArrayList(schema.path("properties").fieldNames());
+        list = Lists.newArrayList(schema.path("properties").propertyNames());
         Collections.sort(list);
         for (final String s: list)
             properties.add(s);
 
         list = Lists.newArrayList(schema.path("patternProperties")
-            .fieldNames());
+            .propertyNames());
         Collections.sort(list);
         for (final String s: list)
             patternProperties.add(s);

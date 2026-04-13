@@ -19,7 +19,7 @@
 
 package com.github.fge.jsonschema.keyword.validator.draftv3;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.github.fge.jsonschema.core.exceptions.ProcessingException;
 import com.github.fge.jsonschema.core.processing.Processor;
 import com.github.fge.jsonschema.core.report.ProcessingReport;
@@ -45,7 +45,7 @@ public final class PropertiesValidator
         final ImmutableSet.Builder<String> builder = ImmutableSet.builder();
 
         for (final JsonNode element: digest.get("required"))
-            builder.add(element.textValue());
+            builder.add(element.stringValue());
 
         required = builder.build();
     }
@@ -58,7 +58,7 @@ public final class PropertiesValidator
     {
         final Set<String> set = Sets.newLinkedHashSet(required);
         set.removeAll(Sets.newHashSet(data.getInstance().getNode()
-            .fieldNames()));
+            .propertyNames()));
 
         if (!set.isEmpty())
             report.error(newMsg(data, bundle, "err.common.object.missingMembers")

@@ -48,7 +48,7 @@ public final class IPv4FormatAttribute
         final MessageBundle bundle, final FullData data)
         throws ProcessingException
     {
-        final String ipaddr = data.getInstance().getNode().textValue();
+        final String ipaddr = data.getInstance().getNode().stringValue();
 
         if (InetAddresses.isInetAddress(ipaddr) && InetAddresses
             .forString(ipaddr).getAddress().length == IPV4_LENGTH)

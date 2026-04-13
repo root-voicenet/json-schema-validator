@@ -19,7 +19,7 @@
 
 package com.github.fge.jsonschema.keyword.validator.common;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.github.fge.jackson.JacksonUtils;
 import com.github.fge.jackson.jsonpointer.JsonPointer;
 import com.github.fge.jsonschema.core.exceptions.ProcessingException;
@@ -70,7 +70,7 @@ public final class DependenciesValidator
         for (final Map.Entry<String, JsonNode> entry: map.entrySet()) {
             key = entry.getKey();
             for (final JsonNode element: entry.getValue())
-                mapBuilder.put(key, element.textValue());
+                mapBuilder.put(key, element.stringValue());
         }
 
         propertyDeps = mapBuilder.build();
@@ -82,7 +82,7 @@ public final class DependenciesValidator
             = ImmutableSet.builder();
 
         for (final JsonNode node: digest.get("schemaDeps"))
-            setBuilder.add(node.textValue());
+            setBuilder.add(node.stringValue());
 
         schemaDeps = setBuilder.build();
     }
@@ -94,7 +94,7 @@ public final class DependenciesValidator
         throws ProcessingException
     {
         final JsonNode instance = data.getInstance().getNode();
-        final Set<String> fields = Sets.newHashSet(instance.fieldNames());
+        final Set<String> fields = Sets.newHashSet(instance.propertyNames());
 
         Collection<String> collection;
         Set<String> set;

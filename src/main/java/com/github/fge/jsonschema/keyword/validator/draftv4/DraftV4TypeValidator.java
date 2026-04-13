@@ -19,7 +19,7 @@
 
 package com.github.fge.jsonschema.keyword.validator.draftv4;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.github.fge.jackson.NodeType;
 import com.github.fge.jsonschema.core.exceptions.ProcessingException;
 import com.github.fge.jsonschema.core.processing.Processor;
@@ -42,7 +42,7 @@ public final class DraftV4TypeValidator
     {
         super("type");
         for (final JsonNode node: digest.get(keyword))
-            types.add(NodeType.fromName(node.textValue()));
+            types.add(NodeType.fromName(node.stringValue()));
     }
 
     @Override

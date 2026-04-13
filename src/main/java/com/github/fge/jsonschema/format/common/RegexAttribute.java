@@ -56,7 +56,7 @@ public final class RegexAttribute
         final MessageBundle bundle, final FullData data)
         throws ProcessingException
     {
-        final String value = data.getInstance().getNode().textValue();
+        final String value = data.getInstance().getNode().stringValue();
 
         if (!RegexECMA262Helper.regexIsValid(value))
             report.error(newMsg(data, bundle, "err.format.invalidRegex")

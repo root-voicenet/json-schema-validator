@@ -19,8 +19,8 @@
 
 package com.github.fge.jsonschema.keyword.validator.common;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ArrayNode;
 import com.github.fge.jackson.JacksonUtils;
 import com.github.fge.jsonschema.core.exceptions.ProcessingException;
 import com.github.fge.jsonschema.core.processing.Processor;
@@ -57,12 +57,12 @@ public final class AdditionalPropertiesValidator
 
         builder = ImmutableSet.builder();
         for (final JsonNode node: digest.get("properties"))
-            builder.add(node.textValue());
+            builder.add(node.stringValue());
         properties = builder.build();
 
         builder = ImmutableSet.builder();
         for (final JsonNode node: digest.get("patternProperties"))
-            builder.add(node.textValue());
+            builder.add(node.stringValue());
         patternProperties = builder.build();
     }
 
@@ -76,7 +76,7 @@ public final class AdditionalPropertiesValidator
             return;
 
         final JsonNode instance = data.getInstance().getNode();
-        final Set<String> fields = Sets.newHashSet(instance.fieldNames());
+        final Set<String> fields = Sets.newHashSet(instance.propertyNames());
 
         fields.removeAll(properties);
 

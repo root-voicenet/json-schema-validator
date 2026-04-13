@@ -59,7 +59,7 @@ public final class EmailAttribute
         final MessageBundle bundle, final FullData data)
         throws ProcessingException
     {
-        final String value = data.getInstance().getNode().textValue();
+        final String value = data.getInstance().getNode().stringValue();
 
         try {
             new InternetAddress(value, true);

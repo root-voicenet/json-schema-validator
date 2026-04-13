@@ -19,7 +19,7 @@
 
 package com.github.fge.jsonschema.format.common;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.github.fge.jackson.NodeType;
 import com.github.fge.jsonschema.core.exceptions.ProcessingException;
 import com.github.fge.jsonschema.core.report.ProcessingReport;
@@ -57,7 +57,7 @@ public final class IPv6Attribute
         throws ProcessingException
     {
         final JsonNode instance = data.getInstance().getNode();
-        final String ipaddr = instance.textValue();
+        final String ipaddr = instance.stringValue();
 
         if (InetAddresses.isInetAddress(ipaddr) && InetAddresses
             .forString(ipaddr).getAddress().length == IPV6_LENGTH)

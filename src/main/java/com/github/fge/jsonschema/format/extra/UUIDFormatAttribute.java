@@ -54,7 +54,7 @@ public final class UUIDFormatAttribute
         final MessageBundle bundle, final FullData data)
         throws ProcessingException
     {
-        final String input = data.getInstance().getNode().textValue();
+        final String input = data.getInstance().getNode().stringValue();
 
         try {
             UUID.fromString(input);

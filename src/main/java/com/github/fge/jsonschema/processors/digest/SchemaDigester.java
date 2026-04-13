@@ -19,7 +19,7 @@
 
 package com.github.fge.jsonschema.processors.digest;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.github.fge.jackson.NodeType;
 import com.github.fge.jsonschema.core.exceptions.ProcessingException;
 import com.github.fge.jsonschema.core.processing.Processor;
@@ -90,7 +90,7 @@ public final class SchemaDigester
             = ImmutableMap.builder();
         final Map<String, Digester> map = Maps.newHashMap(digesterMap);
 
-        map.keySet().retainAll(Sets.newHashSet(schema.fieldNames()));
+        map.keySet().retainAll(Sets.newHashSet(schema.propertyNames()));
 
         for (final Map.Entry<String, Digester> entry: map.entrySet())
             builder.put(entry.getKey(), entry.getValue().digest(schema));

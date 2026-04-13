@@ -19,7 +19,7 @@
 
 package com.github.fge.jsonschema.keyword.validator.common;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.github.fge.jsonschema.core.exceptions.ProcessingException;
 import com.github.fge.jsonschema.core.processing.Processor;
 import com.github.fge.jsonschema.core.report.ProcessingReport;
@@ -43,7 +43,7 @@ public final class MaxLengthValidator
         final FullData data)
         throws ProcessingException
     {
-        final String value = data.getInstance().getNode().textValue();
+        final String value = data.getInstance().getNode().stringValue();
         final int size = value.codePointCount(0, value.length());
 
         if (size > intValue)

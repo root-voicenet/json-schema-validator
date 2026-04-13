@@ -19,8 +19,6 @@
 
 package com.github.fge.jsonschema.format;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.github.fge.jackson.JacksonUtils;
 import com.github.fge.jackson.JsonLoader;
 import com.github.fge.jackson.NodeType;
@@ -42,14 +40,16 @@ import org.mockito.ArgumentCaptor;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ObjectNode;
 
 import java.io.IOException;
 import java.util.Iterator;
 import java.util.List;
 
-import static com.github.fge.jsonschema.matchers.ProcessingMessageAssert.*;
+import static com.github.fge.jsonschema.matchers.ProcessingMessageAssert.assertMessage;
 import static org.mockito.Mockito.*;
-import static org.testng.Assert.*;
+import static org.testng.Assert.assertNotNull;
 
 @Test
 public abstract class AbstractFormatAttributeTest
@@ -103,7 +103,7 @@ public abstract class AbstractFormatAttributeTest
             msgData = node.get("msgData");
             msgParams = node.get("msgParams");
             msg = msgNode == null ? null
-                : buildMessage(msgNode.textValue(), msgParams, msgData);
+                : buildMessage(msgNode.stringValue(), msgParams, msgData);
             list.add(new Object[]{ node.get("data"),
                 node.get("valid").booleanValue(), msg, msgData });
         }
@@ -125,7 +125,7 @@ public abstract class AbstractFormatAttributeTest
         attribute.validate(report, BUNDLE, data);
 
         if (valid) {
-            verifyZeroInteractions(report);
+            verifyNoMoreInteractions(report);
             return;
         }
 
@@ -149,7 +149,7 @@ public abstract class AbstractFormatAttributeTest
             String name;
             JsonNode value;
             for (final JsonNode node: params) {
-                name = node.textValue();
+                name = node.stringValue();
                 value = data.get(name);
                 message.putArgument(name, valueToArgument(value));
             }
@@ -163,7 +163,7 @@ public abstract class AbstractFormatAttributeTest
 
         switch (type) {
             case STRING:
-                return value.textValue();
+                return value.stringValue();
             case INTEGER:
                 return value.bigIntegerValue();
             case NUMBER:

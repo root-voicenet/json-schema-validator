@@ -19,7 +19,7 @@
 
 package com.github.fge.jsonschema.testsuite;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.github.fge.jackson.JsonLoader;
 import com.github.fge.jsonschema.SchemaVersion;
 import com.github.fge.jsonschema.cfg.ValidationConfiguration;
@@ -60,7 +60,7 @@ public abstract class TestSuite
 
         for (final JsonNode test: testSuite)
             list.add(new Object[]{
-                test.get("description").textValue(),
+                test.get("description").stringValue(),
                 test.get("schema"),
                 test.get("data"),
                 test.get("valid").booleanValue()

@@ -19,7 +19,7 @@
 
 package com.github.fge.jsonschema.format.draftv3;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.github.fge.jackson.NodeType;
 import com.github.fge.jsonschema.core.exceptions.ProcessingException;
 import com.github.fge.jsonschema.core.report.ProcessingReport;
@@ -28,6 +28,7 @@ import com.github.fge.jsonschema.format.FormatAttribute;
 import com.github.fge.jsonschema.processors.data.FullData;
 import com.github.fge.msgsimple.bundle.MessageBundle;
 
+import java.math.BigDecimal;
 import java.math.BigInteger;
 
 /**
@@ -74,7 +75,7 @@ public final class UTCMillisecAttribute
     {
         final JsonNode instance = data.getInstance().getNode();
 
-        BigInteger epoch = instance.bigIntegerValue();
+        BigInteger epoch = instance.decimalValue().toBigInteger();
 
         if (epoch.signum() == -1) {
             report.warn(newMsg(data, bundle, "warn.format.epoch.negative")

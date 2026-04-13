@@ -21,9 +21,11 @@
  * Project-specific settings. Unfortunately we cannot put the name in there!
  */
 group = "com.github.java-json-tools";
-version = "2.2.14";
-sourceCompatibility = JavaVersion.VERSION_1_7;
-targetCompatibility = JavaVersion.VERSION_1_7; // defaults to sourceCompatibility
+version = "2.2.15";
+java {
+    sourceCompatibility = JavaVersion.VERSION_17;
+    targetCompatibility = JavaVersion.VERSION_17; // defaults to sourceCompatibility
+}
 
 project.ext {
     description = "A Java implementation of the JSON Schema specification";
@@ -33,23 +35,31 @@ project.ext {
  * List of dependencies
  */
 dependencies {
-    compile(group: "com.google.guava", name: "guava", version: "28.2-android");
-    compile(group: "com.github.java-json-tools", name: "jackson-coreutils-equivalence", version: "1.0");
-    compile(group: "com.github.java-json-tools", name: "json-schema-core", version: "1.2.14");
+    compileOnly(group: "com.google.guava", name: "guava", version: "28.2-android")
+    compileOnly platform("tools.jackson:jackson-bom:3.1.0")
+    compileOnly("tools.jackson.core:jackson-databind")
+    implementation("com.github.java-json-tools:jackson-coreutils-equivalence:1.1")
+    implementation("com.github.java-json-tools:jackson-coreutils:2.1")
+    implementation("com.github.java-json-tools:json-schema-core:1.2.16")
+    implementation("com.github.java-json-tools:msg-simple:1.2")
+    implementation ("com.github.java-json-tools:uri-template:0.10")
     // FIXME: 1.6.4 exists, but has different license (EDL 1.0, EPL 2.0). Can update?
-    compile(group: "com.sun.mail", name: "mailapi", version: "1.6.2");
-    compile(group: "joda-time", name: "joda-time", version: "2.10.5");
-    compile(group: "com.googlecode.libphonenumber", name: "libphonenumber", version: "8.11.1");
-    compile(group: "com.google.code.findbugs", name: "jsr305", version: "3.0.2");
-    compile(group: "net.sf.jopt-simple", name: "jopt-simple", version: "5.0.4");
-    testCompile(group: "org.testng", name: "testng", version: "7.1.0") {
+    implementation(group: "com.sun.mail", name: "mailapi", version: "1.6.2")
+    implementation(group: "joda-time", name: "joda-time", version: "2.10.5")
+    implementation(group: "com.googlecode.libphonenumber", name: "libphonenumber", version: "8.11.1")
+    implementation(group: "com.google.code.findbugs", name: "jsr305", version: "3.0.2")
+    implementation(group: "net.sf.jopt-simple", name: "jopt-simple", version: "5.0.4")
+    testImplementation ("org.mozilla:rhino:1.7.7.2")
+    testImplementation (group: "org.testng", name: "testng", version: "7.12.0") {
         exclude(group: "junit", module: "junit");
         exclude(group: "org.beanshell", module: "bsh");
         exclude(group: "org.yaml", module: "snakeyaml");
-    };
-    testCompile(group: "org.mockito", name: "mockito-core", version: "2.28.2");
+    }
+    testImplementation platform("tools.jackson:jackson-bom:3.1.0")
+    testImplementation("tools.jackson.core:jackson-databind")
+    testImplementation(group: "org.mockito", name: "mockito-core", version: "5.23.0")
     // FIXME: update to 3.x once we're off of Java 7.
-    testCompile(group: "org.assertj", name: "assertj-core", version: "2.9.1");
+    testImplementation(group: "org.assertj", name: "assertj-core", version: "2.9.1");
 }
 
 javadoc {

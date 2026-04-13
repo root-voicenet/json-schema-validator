@@ -19,9 +19,9 @@
 
 package com.github.fge.jsonschema.keyword.digest.helpers;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 import com.github.fge.jackson.NodeType;
 import com.github.fge.jsonschema.keyword.digest.AbstractDigester;
 
@@ -57,15 +57,15 @@ public final class DraftV3TypeKeywordDigester
 
         final EnumSet<NodeType> set = EnumSet.noneOf(NodeType.class);
 
-        if (node.isTextual()) // Single type
-            putType(set, node.textValue());
+        if (node.isString()) // Single type
+            putType(set, node.stringValue());
         else { // More than one type, and possibly schemas
             final int size = node.size();
             JsonNode element;
             for (int index = 0; index < size; index++) {
                 element = node.get(index);
-                if (element.isTextual())
-                    putType(set, element.textValue());
+                if (element.isString())
+                    putType(set, element.stringValue());
                 else
                     schemas.add(index);
             }

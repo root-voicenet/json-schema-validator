@@ -19,7 +19,7 @@
 
 package com.github.fge.jsonschema.processors.syntax;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.github.fge.jsonschema.cfg.ValidationConfiguration;
 import com.github.fge.jsonschema.core.keyword.syntax.SyntaxProcessor;
 import com.github.fge.jsonschema.core.keyword.syntax.checkers.SyntaxChecker;

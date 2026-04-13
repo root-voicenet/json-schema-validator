@@ -19,7 +19,7 @@
 
 package com.github.fge.jsonschema.processors.validation;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.github.fge.jackson.jsonpointer.JsonPointer;
 import com.github.fge.jsonschema.core.util.RegexECMA262Helper;
 import com.google.common.collect.ImmutableList;
@@ -56,12 +56,12 @@ public final class ObjectSchemaSelector
 
         list = Lists.newArrayList();
         for (final JsonNode node: digest.get("properties"))
-            list.add(node.textValue());
+            list.add(node.stringValue());
         properties = ImmutableList.copyOf(list);
 
         list = Lists.newArrayList();
         for (final JsonNode node: digest.get("patternProperties"))
-            list.add(node.textValue());
+            list.add(node.stringValue());
         patternProperties = ImmutableList.copyOf(list);
     }
 

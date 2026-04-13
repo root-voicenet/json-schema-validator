@@ -35,8 +35,8 @@ import org.mockito.ArgumentCaptor;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ObjectNode;
 import com.github.fge.jackson.JsonLoader;
 import com.github.fge.jsonschema.TestUtils;
 import com.github.fge.jsonschema.core.exceptions.ProcessingException;
@@ -97,7 +97,7 @@ public final class PatternKeywordTest
             msgData = node.get("msgData");
             msgParams = node.get("msgParams");
             msg = msgNode == null ? null
-                : TestUtils.buildMessage(BUNDLE, msgNode.textValue(),
+                : TestUtils.buildMessage(BUNDLE, msgNode.stringValue(),
                     msgParams, msgData);
             list.add(new Object[]{ node.get("schema"), node.get("data"), msg,
                 node.get("valid").booleanValue(), node.get("msgData") });

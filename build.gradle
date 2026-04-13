@@ -21,22 +21,16 @@ buildscript {
   repositories {
     mavenCentral()
   }
-  dependencies {
-    classpath 'biz.aQute.bnd:biz.aQute.bnd.gradle:4.2.0'
-  }
 }
 
 plugins {
-    id("net.ltgt.errorprone") version "0.8.1" apply false
+    id("biz.aQute.bnd.builder") version "7.2.3" apply false
 }
 
 apply(plugin: "java");
-apply(plugin: "maven");
+apply(plugin: "maven-publish");
 apply(plugin: "signing");
 apply(plugin: "biz.aQute.bnd.builder");
-apply(plugin: "idea");
-apply(plugin: "eclipse");
-apply(plugin: "net.ltgt.errorprone");
 
 apply(from: "project.gradle");
 
@@ -49,29 +43,13 @@ ext.forRelease = !version.endsWith("-SNAPSHOT");
  */
 repositories {
     mavenCentral();
-    if (!forRelease) {
-        maven {
-            url "https://oss.sonatype.org/content/repositories/snapshots"
+    maven {
+        credentials {
+            username = project.properties['repoUsername']
+            password = project.properties['repoPassword']
         }
+        url = project.properties['repoUrl']
     }
-    /* Allow staging references for last pre-release testing. */
-    if (project.properties.containsKey("sonatypeUsername")) {
-        maven {
-            url "https://oss.sonatype.org/service/local/staging/deploy/maven2"
-            credentials {
-                username = project.properties["sonatypeUsername"]
-                password = project.properties["sonatypePassword"]
-            }
-        }
-    }
-}
-
-/*
- * Add errorprone checking.
- */
-dependencies {
-    errorprone("com.google.errorprone:error_prone_core:2.3.3")
-    errorproneJavac("com.google.errorprone:javac:9+181-r4173-1")
 }
 
 /*
@@ -84,14 +62,6 @@ test {
     useTestNG() {
         useDefaultListeners = true;
     };
-}
-
-/*
- * Necessary to generate the source and javadoc jars
- */
-task sourcesJar(type: Jar, dependsOn: classes) {
-    classifier = "sources";
-    from sourceSets.main.allSource;
 }
 
 /*
@@ -133,17 +103,12 @@ task copyDocFiles(dependsOn: javadoc) {
     }
 }
 
-task javadocJar(type: Jar, dependsOn: copyDocFiles) {
-    classifier = "javadoc";
-    from javadoc.destinationDir;
-}
 
 /*
  * Creates a jar that can be used as a library on java projects.
  * This jar already includes all the dependencies.
  */
 task libJar(type: Jar, dependsOn: jar) {
-    classifier = "lib";
     from {
         configurations.compile.collect { zipTree(it) }
     };
@@ -154,17 +119,6 @@ jar {
     manifest {
         attributes("Main-Class": "com.github.fge.jsonschema.main.cli.Main");
     }
-}
-artifacts {
-    archives jar;
-    archives sourcesJar;
-    archives javadocJar;
-    archives libJar;
-}
-
-wrapper {
-    gradleVersion = "5.6.3";
-    distributionUrl = "https://services.gradle.org/distributions/gradle-${gradleVersion}-all.zip";
 }
 
 task pom {
@@ -200,75 +154,72 @@ task checkSigningRequirements {
     }
 }
 
-uploadArchives {
-    dependsOn(checkSigningRequirements);
-    repositories {
-        mavenDeployer {
-            beforeDeployment {
-                MavenDeployment deployment -> signing.signPom(deployment);
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            pom {
+                name = "${project.name}"
+                packaging = "jar";
+                description = "${project.ext.description}";
+                url = "${projectURL}";
+
+                scm {
+                    url = "${scmUrl}";
+                    connection = "${scmUrl}";
+                    developerConnection = "scm:git:${scmUrl}";
+                }
+
+                licenses {
+                    license {
+                        name = "Lesser General Public License, version 3 or greater";
+                        url = "http://www.gnu.org/licenses/lgpl.html";
+                        distribution = "repo";
+                    };
+                    license {
+                        name = "Apache Software License, version 2.0";
+                        url = "http://www.apache.org/licenses/LICENSE-2.0";
+                        distribution = "repo";
+                    }
+                }
+
+                developers {
+                    developer {
+                        id = "huggsboson";
+                        name = "John Huffaker";
+                        email = "jhuffaker+java-json-tools@gmail.com";
+                    }
+                }
             }
 
-            repository(url: "${sonatypeStaging}") {
-                authentication(
-                    userName: project.properties["sonatypeUsername"],
-                    password: project.properties["sonatypePassword"]
-                );
-            }
-
-            snapshotRepository(url: "${sonatypeSnapshots}") {
-                authentication(
-                    userName: project.properties["sonatypeUsername"],
-                    password: project.properties["sonatypePassword"]
-                );
+            versionMapping {
+                usage("java-api") {
+                    fromResolutionOf("runtimeClasspath")
+                }
+                usage("java-runtime") {
+                    fromResolutionResult()
+                }
+                groupId = project.group.toString()
+                artifactId = "${project.name}"
+                version = project.version.toString()
+                from(components["java"])
             }
         }
     }
-}
 
-/*
- * Configure pom.xml on install, uploadArchives
- */
-[
-    install.repositories.mavenInstaller,
-    uploadArchives.repositories.mavenDeployer
-]*.pom*.whenConfigured { pom ->
-    pom.project {
-        name "${project.name}";
-        packaging "jar";
-        description "${project.ext.description}";
-        url "${projectURL}";
-
-        scm {
-            url "${scmUrl}";
-            connection "${scmUrl}";
-            developerConnection "scm:git:${scmUrl}";
-        }
-
-        licenses {
-            license {
-                name "Lesser General Public License, version 3 or greater";
-                url "http://www.gnu.org/licenses/lgpl.html";
-                distribution "repo";
-            };
-            license {
-                name "Apache Software License, version 2.0";
-                url "http://www.apache.org/licenses/LICENSE-2.0";
-                distribution "repo";
+    repositories {
+        mavenLocal()
+        maven {
+            credentials {
+                username = project.properties['repoUsername']
+                password = project.properties['repoPassword']
             }
-        }
-
-        developers {
-            developer {
-                id "huggsboson";
-                name "John Huffaker";
-                email "jhuffaker+java-json-tools@gmail.com";
-            }
+            url = project.properties['repoUrl']
         }
     }
 }
 
 signing {
-    required { forRelease && gradle.taskGraph.hasTask("uploadArchives") };
+    required { forRelease && gradle.taskGraph.hasTask("publish") };
     sign configurations.archives;
 }
 

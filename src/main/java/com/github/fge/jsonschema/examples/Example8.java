@@ -19,7 +19,7 @@
 
 package com.github.fge.jsonschema.examples;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.github.fge.jackson.NodeType;
 import com.github.fge.jsonschema.cfg.ValidationConfiguration;
 import com.github.fge.jsonschema.cfg.ValidationConfigurationBuilder;
@@ -140,7 +140,7 @@ public final class Example8
             final  MessageBundle bundle, final FullData data)
             throws ProcessingException
         {
-            final String value = data.getInstance().getNode().textValue();
+            final String value = data.getInstance().getNode().stringValue();
             try {
                 UUID.fromString(value);
             } catch (IllegalArgumentException ignored) {

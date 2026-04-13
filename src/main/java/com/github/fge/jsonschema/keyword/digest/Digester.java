@@ -19,7 +19,7 @@
 
 package com.github.fge.jsonschema.keyword.digest;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.github.fge.jackson.NodeType;
 import com.github.fge.jsonschema.keyword.validator.KeywordValidator;
 import com.github.fge.jsonschema.processors.digest.SchemaDigester;

@@ -19,9 +19,9 @@
 
 package com.github.fge.jsonschema.keyword.digest.draftv3;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 import com.github.fge.jackson.JacksonUtils;
 import com.github.fge.jackson.NodeType;
 import com.github.fge.jsonschema.keyword.digest.AbstractDigester;
@@ -90,7 +90,7 @@ public final class DraftV3DependenciesDigester
                     break;
                 case STRING:
                     propertyDeps.set(key, FACTORY.arrayNode()
-                        .add(value.textValue()));
+                        .add(value.stringValue()));
                     break;
                 default:
                     break;
@@ -111,7 +111,7 @@ public final class DraftV3DependenciesDigester
                 @Override
                 public int compare(final JsonNode o1, final JsonNode o2)
                 {
-                    return o1.textValue().compareTo(o2.textValue());
+                    return o1.stringValue().compareTo(o2.stringValue());
                 }
             });
 

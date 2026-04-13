@@ -19,8 +19,8 @@
 
 package com.github.fge.jsonschema.keyword.validator.helpers;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.JsonNodeFactory;
 import com.github.fge.jackson.JacksonUtils;
 import com.github.fge.jackson.NodeType;
 import com.github.fge.jsonschema.keyword.validator.AbstractKeywordValidator;
@@ -48,7 +48,7 @@ public abstract class DraftV3TypeKeywordValidator
     {
         super(keyword);
         for (final JsonNode element: digested.get(keyword))
-            types.add(NodeType.fromName(element.textValue()));
+            types.add(NodeType.fromName(element.stringValue()));
         for (final JsonNode element: digested.get("schemas"))
             schemas.add(element.intValue());
     }

@@ -35,8 +35,8 @@ import org.mockito.ArgumentCaptor;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ObjectNode;
 import com.github.fge.jackson.JsonLoader;
 import com.github.fge.jackson.NodeType;
 import com.github.fge.jsonschema.core.exceptions.ProcessingException;
@@ -96,7 +96,7 @@ public abstract class AbstractKeywordValidatorTest
             msgData = node.get("msgData");
             msgParams = node.get("msgParams");
             msg = msgNode == null ? null
-                : buildMessage(msgNode.textValue(), msgParams, msgData);
+                : buildMessage(msgNode.stringValue(), msgParams, msgData);
             list.add(new Object[]{ node.get("digest"), node.get("data"), msg,
                 node.get("valid").booleanValue(), msgData });
         }
@@ -150,7 +150,7 @@ public abstract class AbstractKeywordValidatorTest
             String name;
             JsonNode value;
             for (final JsonNode node: params) {
-                name = node.textValue();
+                name = node.stringValue();
                 value = data.get(name);
                 message.putArgument(name, valueToArgument(value));
             }
@@ -164,7 +164,7 @@ public abstract class AbstractKeywordValidatorTest
 
         switch (type) {
             case STRING:
-                return value.textValue();
+                return value.stringValue();
             case INTEGER:
                 return value.bigIntegerValue();
             case NUMBER: case NULL: case OBJECT: case ARRAY:

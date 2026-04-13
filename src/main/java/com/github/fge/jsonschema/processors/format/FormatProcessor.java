@@ -19,7 +19,7 @@
 
 package com.github.fge.jsonschema.processors.format;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.github.fge.jackson.NodeType;
 import com.github.fge.jsonschema.cfg.ValidationConfiguration;
 import com.github.fge.jsonschema.core.exceptions.ProcessingException;
@@ -91,7 +91,7 @@ public final class FormatProcessor
         if (node == null)
             return input;
 
-        final String fmt = node.textValue();
+        final String fmt = node.stringValue();
         final FormatAttribute attr = attributes.get(fmt);
 
         if (attr == null) {

@@ -19,8 +19,8 @@
 
 package com.github.fge.jsonschema.processors.validation;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ArrayNode;
 import com.github.fge.jackson.JacksonUtils;
 import com.github.fge.jackson.jsonpointer.JsonPointer;
 import com.github.fge.jsonschema.core.exceptions.InvalidSchemaException;
@@ -143,7 +143,7 @@ final class InstanceValidator
          */
         final JsonNode node = data.getInstance().getNode();
 
-        if (node.isContainerNode()) {
+        if (node.isContainer()) {
             if (node.isArray())
                 processArray(report, data);
             else
@@ -203,7 +203,7 @@ final class InstanceValidator
             .digest(schema);
         final ObjectSchemaSelector selector = new ObjectSchemaSelector(digest);
 
-        final List<String> fields = Lists.newArrayList(node.fieldNames());
+        final List<String> fields = Lists.newArrayList(node.propertyNames());
         Collections.sort(fields);
 
         FullData data;
@@ -231,7 +231,7 @@ final class InstanceValidator
         JsonNode node;
         for (final ProcessingMessage message: report) {
             node = message.asJson();
-            if ("syntax".equals(node.path("domain").asText()))
+            if ("syntax".equals(node.path("domain").asString()))
                 arrayNode.add(node);
         }
         final StringBuilder sb = new StringBuilder(msg);

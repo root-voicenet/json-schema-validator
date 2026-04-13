@@ -19,7 +19,7 @@
 
 package com.github.fge.jsonschema;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.github.fge.jackson.NodeType;
 import com.github.fge.jsonschema.core.report.ProcessingMessage;
 import com.github.fge.jsonschema.core.report.ProcessingReport;
@@ -69,7 +69,7 @@ public final class TestUtils
             String name;
             JsonNode value;
             for (final JsonNode node: params) {
-                name = node.textValue();
+                name = node.stringValue();
                 value = data.get(name);
                 message.putArgument(name, valueToArgument(value));
             }
@@ -83,7 +83,7 @@ public final class TestUtils
 
         switch (type) {
             case STRING:
-                return value.textValue();
+                return value.stringValue();
             case INTEGER:
                 return value.bigIntegerValue();
             case NUMBER: case NULL:

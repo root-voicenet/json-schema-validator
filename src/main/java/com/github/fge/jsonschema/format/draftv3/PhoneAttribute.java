@@ -63,7 +63,7 @@ public final class PhoneAttribute
         final MessageBundle bundle, final FullData data)
         throws ProcessingException
     {
-        final String input = data.getInstance().getNode().textValue();
+        final String input = data.getInstance().getNode().stringValue();
         /*
          * The libphonenumber API doc says that no matter what region you put
          * when validating national phone numbers, the number is not actually

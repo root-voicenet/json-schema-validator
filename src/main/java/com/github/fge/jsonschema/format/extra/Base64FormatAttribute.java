@@ -87,7 +87,7 @@ public final class Base64FormatAttribute
         final MessageBundle bundle, final FullData data)
         throws ProcessingException
     {
-        final String input = data.getInstance().getNode().textValue();
+        final String input = data.getInstance().getNode().stringValue();
 
         /*
          * The string length must be a multiple of 4. FIXME though: can it be 0?

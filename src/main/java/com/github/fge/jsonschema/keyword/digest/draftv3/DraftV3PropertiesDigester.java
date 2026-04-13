@@ -19,9 +19,9 @@
 
 package com.github.fge.jsonschema.keyword.digest.draftv3;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 import com.github.fge.jackson.NodeType;
 import com.github.fge.jsonschema.keyword.digest.AbstractDigester;
 import com.github.fge.jsonschema.keyword.digest.Digester;
@@ -59,7 +59,7 @@ public final class DraftV3PropertiesDigester
         ret.set("required", required);
 
         final JsonNode node = schema.get(keyword);
-        final List<String> list = Lists.newArrayList(node.fieldNames());
+        final List<String> list = Lists.newArrayList(node.propertyNames());
 
         Collections.sort(list);
 

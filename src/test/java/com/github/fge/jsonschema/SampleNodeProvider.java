@@ -19,8 +19,8 @@
 
 package com.github.fge.jsonschema;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.JsonNodeFactory;
 import com.github.fge.jackson.JacksonUtils;
 import com.github.fge.jackson.NodeType;
 import com.google.common.base.Function;
@@ -52,7 +52,7 @@ public final class SampleNodeProvider
         SAMPLE_DATA.put(NodeType.NUMBER,
             FACTORY.numberNode(new BigDecimal("1.1")));
         SAMPLE_DATA.put(NodeType.OBJECT, FACTORY.objectNode());
-        SAMPLE_DATA.put(NodeType.STRING, FACTORY.textNode(""));
+        SAMPLE_DATA.put(NodeType.STRING, FACTORY.stringNode(""));
     }
 
 
